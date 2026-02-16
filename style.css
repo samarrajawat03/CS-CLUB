@@ -1,0 +1,1402 @@
+/* ==================================================
+GLOBAL STYLES AND VARIABLES 
+==================================================
+*/
+
+:root {
+    /* Color Variables for Light Theme */
+    --color-primary: #007bff; /* Blue for primary actions/links */
+    --color-primary-dark: #0056b3;
+    --color-secondary: #6c757d; /* Gray for secondary actions/subtitle text */
+    --color-text-dark: #212529; /* Main text color (Dark) */
+    --color-text-light: #f8f9fa; /* Light text color */
+    --color-background: #f5f5f5; /* <<< UPDATED: Soft Light Gray Background */
+    --color-surface: #ffffff; /* <<< UPDATED: White for Cards/Sections to pop */
+    --color-border: #e9ecef; /* Light border color */
+    --color-accent-blue: #00bcd4; /* For icons/highlights */
+    
+    /* System Feedback Colors */
+    --color-success: #28a745;
+    --color-error: #dc3545;
+    --color-success-bg: #d4edda;
+    --color-error-bg: #f8d7da;
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-size-base: 16px;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 3rem;
+}
+
+/* ==================================================
+DARK MODE THEME (Managed by .dark-theme on <body>)
+==================================================
+*/
+body.dark-theme {
+    --color-text-dark: #f0f3f6; 
+    --color-text-light: #495057; 
+    --color-background: #121212; 
+    --color-surface: #1e1e1e; 
+    --color-border: #333333;
+    --color-primary: #4e9af1; 
+    --color-primary-dark: #2d73c7;
+    --color-secondary: #a0a0a0;
+
+    /* System Feedback Colors for Dark Mode */
+    --color-success: #72f78b;
+    --color-error: #ff7d7d;
+    --color-success-bg: #1e3820;
+    --color-error-bg: #58151c;
+}
+
+
+/* ==================================================
+RESET AND UTILITIES
+==================================================
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Reusable Containers */
+.container {
+    width: 100%;
+    max-width: 1200px; /* Standard maximum width */
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.section-padded {
+    padding: 6rem 0;
+}
+
+.bg-light-gray {
+    background-color: var(--color-surface);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-6 {
+    margin-top: 3rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 400;
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 4rem auto;
+}
+
+
+/* ==================================================
+BUTTONS AND FORMS
+==================================================
+*/
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    text-decoration: none;
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--color-primary);
+}
+
+/* --- Form Validation Feedback --- */
+.is-invalid {
+    border-color: var(--color-error) !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.message-status {
+    padding: var(--spacing-sm);
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    display: none; /* Controlled by JS/PHP */
+    margin-top: var(--spacing-md);
+}
+
+/* We leave the dynamic background/text color setting to JS/PHP
+   for simpler integration with dark mode/session messages, 
+   but define the general container structure here. */
+
+
+/* ==================================================
+HEADER (includes/header.php)
+==================================================
+*/
+
+.main-header {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.main-nav a {
+    color: var(--color-text-dark);
+    font-weight: 600;
+    padding: var(--spacing-xs) 0;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    text-decoration: none;
+}
+
+/* Hide mobile menu toggle on desktop */
+#menu-toggle {
+    display: none;
+}
+
+.nav-utility {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+
+/* ==================================================
+FOOTER (includes/footer.php)
+==================================================
+*/
+
+.main-footer {
+    background-color: var(--color-text-dark); /* Dark background for high contrast */
+    color: var(--color-text-light);
+    padding: 4rem 0 2rem;
+}
+
+.main-footer a {
+    color: var(--color-surface);
+}
+
+.main-footer a:hover {
+    color: var(--color-primary);
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 2rem;
+    margin-bottom: 1rem;
+}
+
+.footer-info p {
+    margin-top: var(--spacing-sm);
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+.footer-links h3, .footer-connect h3, .footer-social h3 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+}
+
+.footer-links ul li, .footer-connect p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-connect p, .footer-email {
+    font-size: 0.95rem;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    margin-right: var(--spacing-md);
+}
+
+.copyright {
+    margin-top: var(--spacing-md) !important;
+    font-size: 0.8rem !important;
+}
+
+
+/* ==================================================
+HOME PAGE SECTIONS (index.php)
+==================================================
+*/
+
+/* --- 1. HERO SECTION --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-background) 100%);
+    padding: 6rem 0 4rem;
+    /* This ensures it uses the height of the screen if content is small */
+    min-height: 70vh; 
+    display: flex;
+    align-items: center;
+}
+
+.hero-section .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-content .subtitle {
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.4;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.hero-image-placeholder {
+    flex: 1;
+    min-width: 300px;
+    height: 300px;
+    background-color: var(--color-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-secondary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.hero-image-placeholder i {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* --- 2. ANNOUNCEMENTS PREVIEW --- */
+.announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.announcement-card {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: var(--spacing-lg);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+body.dark-theme .announcement-card {
+    background-color: var(--color-surface);
+}
+
+.announcement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.announcement-card h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.announcement-card p {
+    margin: var(--spacing-sm) 0;
+    font-size: 0.95rem;
+}
+
+.announcement-card .post-date {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.announcement-card .read-more {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+.announcement-card .read-more i {
+    margin-left: 5px;
+    font-size: 0.8rem;
+}
+
+
+/* --- 3. FEATURE SECTION --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.feature-item {
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-theme .feature-item {
+    background-color: #242424;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.feature-item i {
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.icon-blue { color: #00bcd4; }
+.icon-green { color: #4CAF50; }
+.icon-red { color: #f44336; }
+.icon-yellow { color: #FFC107; }
+
+
+/* --- 4. EVENTS CALL TO ACTION --- */
+.cta-events-section .cta-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 3rem 4rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cta-box h2 {
+    color: var(--color-text-light);
+    font-size: 2rem;
+}
+
+.cta-box p {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.9;
+}
+
+.cta-box .cta-btn {
+    background-color: var(--color-text-light);
+    color: var(--color-primary);
+    border-color: var(--color-text-light);
+}
+
+.cta-box .cta-btn:hover {
+    background-color: #e9ecef;
+    color: var(--color-primary-dark);
+    transform: none;
+    box-shadow: none;
+}
+
+.cta-icon {
+    min-width: 100px;
+    text-align: right;
+}
+
+.cta-icon i {
+    color: var(--color-text-light);
+    opacity: 0.5;
+}
+
+
+/* ==================================================
+GENERAL PAGE STYLES (for pages like about.php, events.php, etc.)
+==================================================
+*/
+
+/* --- PAGE HEADER --- */
+.page-header {
+    padding: 4rem 0 2rem;
+    /* Uses bg-light-gray class defined in index.php */
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+/* --- MISSION SECTION (About Us) --- */
+.mission-grid {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.mission-text {
+    flex: 2;
+    max-width: 65%;
+}
+
+.mission-image-placeholder {
+    flex: 1;
+    min-width: 300px;
+    height: 350px;
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-secondary);
+}
+
+body.dark-theme .mission-image-placeholder {
+    background-color: #242424;
+}
+
+.mission-image-placeholder i {
+    color: var(--color-accent-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+.value-list {
+    margin-top: var(--spacing-md);
+}
+
+.value-list li {
+    margin-bottom: var(--spacing-xs);
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+}
+
+.value-list li i {
+    color: var(--color-primary);
+    margin-right: 10px;
+    width: 20px; /* Align text */
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* --- STATS SECTION --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.stats-item {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-theme .stats-item {
+    background-color: #242424;
+    border-color: #333333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.stats-item i {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+}
+
+.stats-item .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    line-height: 1.1;
+}
+
+.stats-item .stat-label {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+    margin-top: var(--spacing-xs);
+}
+
+.icon-primary { color: var(--color-primary); } /* Ensure this icon style is defined */
+
+
+/* --- EVENTS PAGE STYLES (events.php) --- */
+.section-heading {
+    margin-bottom: var(--spacing-sm);
+    font-size: 2rem;
+}
+.section-heading i {
+    color: var(--color-primary);
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+.section-description {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.event-card {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+body.dark-theme .event-card {
+    background-color: var(--color-surface);
+}
+
+.event-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.event-image-placeholder {
+    background-color: var(--color-background); /* Changed from --color-surface */
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+body.dark-theme .event-image-placeholder {
+    background-color: #242424;
+}
+
+.event-image-placeholder i {
+    color: var(--color-primary);
+}
+
+.event-content {
+    padding: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.event-content h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.event-date {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+.event-date i {
+    margin-right: 5px;
+    color: var(--color-accent-blue);
+}
+
+.event-description {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.winner-info {
+    font-style: italic;
+    color: #f44336; /* Distinct color for winner info */
+    margin-bottom: var(--spacing-sm);
+    padding: 5px 0;
+    border-top: 1px dashed var(--color-border);
+    margin-top: var(--spacing-sm);
+}
+body.dark-theme .winner-info {
+    color: #ffa0a0;
+}
+
+
+/* --- TEAM PAGE STYLES (team.php) --- */
+.team-list h2 {
+    margin-top: 0;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.team-member-card {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    text-align: center;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+body.dark-theme .team-member-card {
+    background-color: var(--color-surface);
+}
+
+.team-member-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.member-photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto var(--spacing-md);
+    background-color: var(--color-background); /* Changed from --color-surface */
+    border: 3px solid var(--color-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* For future image integration */
+}
+
+body.dark-theme .member-photo-placeholder {
+    background-color: #242424;
+}
+
+.member-photo-placeholder i {
+    color: var(--color-primary);
+    font-size: 3rem;
+}
+
+.member-name {
+    margin-bottom: var(--spacing-xs);
+    font-size: 1.4rem;
+    color: var(--color-text-dark);
+}
+
+.member-role {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.member-description {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    min-height: 40px; /* Ensure consistent card height */
+}
+
+.team-member-card .social-links a {
+    color: var(--color-secondary);
+    font-size: 1.2rem;
+    margin: 0 5px;
+}
+.team-member-card .social-links a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+
+/* --- GALLERY PAGE STYLES (gallery.php) --- */
+.gallery-grid {
+    display: grid;
+    /* Use column count for masonry effect, allowing items to span multiple rows naturally */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 2rem;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+body.dark-theme .gallery-item {
+    background-color: var(--color-surface);
+}
+
+.gallery-item:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: scale(1.01);
+}
+
+.media-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Aspect ratio for images/videos in Phase 1 */
+    height: 250px; 
+    background-color: var(--color-background); /* Changed from --color-surface */
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    cursor: pointer;
+    text-align: center;
+}
+
+.media-placeholder i {
+    font-size: 4rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.media-placeholder p {
+    font-size: 0.9rem;
+}
+
+.media-caption {
+    padding: var(--spacing-md);
+}
+
+.media-caption h3 {
+    font-size: 1.2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.media-caption p {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+.media-caption .upload-date {
+    display: block;
+    margin-top: var(--spacing-sm);
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+}
+
+
+/* --- CONTACT PAGE STYLES (contact.php) --- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Form takes 2/3, Info takes 1/3 */
+    gap: 4rem;
+    align-items: flex-start;
+}
+
+.contact-form-container {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+}
+
+body.dark-theme .contact-form-container {
+    background-color: #242424;
+}
+
+.contact-form-container h2 {
+    margin-top: 0;
+    color: var(--color-primary-dark);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select, /* Added select for join.php */
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-surface); /* Changed from --color-background */
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group select, /* Added select for dark mode */
+body.dark-theme .form-group textarea {
+    background-color: #121212;
+    border-color: #444;
+}
+
+.form-group input:focus,
+.form-group select:focus, /* Added select focus */
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-primary.btn-large {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+.btn-primary.btn-large i {
+    margin-left: 10px;
+}
+
+.message-status {
+    padding: var(--spacing-sm);
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    display: none; /* Controlled by JS/PHP */
+    margin-top: var(--spacing-md);
+}
+
+.contact-info-container {
+    padding: var(--spacing-md) 0;
+}
+
+.contact-info-container h2 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.info-group {
+    margin-bottom: 2.5rem;
+    padding-left: 4rem; /* Space for the icon */
+    position: relative;
+}
+
+.info-group i {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    font-size: 1.8rem;
+    color: var(--color-primary);
+}
+
+.info-group h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.info-group p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.info-group a {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.map-placeholder {
+    height: 200px;
+    background-color: var(--color-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-secondary);
+    margin-top: 2rem;
+}
+.map-placeholder i {
+    font-size: 3rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+
+/* --- ANNOUNCEMENTS PAGE STYLES (announcements.php) --- */
+
+.announcement-item {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: var(--spacing-lg);
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    transition: background-color 0.3s;
+}
+
+body.dark-theme .announcement-item {
+    background-color: var(--color-surface);
+    border-color: #333;
+}
+
+.announcement-header {
+    margin-bottom: var(--spacing-sm);
+    border-bottom: 1px dashed var(--color-border);
+    padding-bottom: var(--spacing-sm);
+}
+
+.announcement-title {
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.announcement-meta {
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+.announcement-meta i {
+    margin-right: 5px;
+    font-size: 0.8rem;
+}
+
+.announcement-item .announcement-content p {
+    margin-top: var(--spacing-md);
+    font-size: 1rem;
+}
+
+.announcement-item.active-announcement {
+    border-left: 5px solid var(--color-primary);
+    background-color: var(--color-surface); /* Slightly differentiate active announcements */
+}
+
+body.dark-theme .announcement-item.active-announcement {
+    background-color: #242424;
+}
+
+.announcement-footer {
+    margin-top: var(--spacing-md);
+    text-align: right;
+}
+
+
+/* --- JOIN US PAGE STYLES (join.php) --- */
+.join-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr; /* Form is wider than benefits */
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.membership-form-container {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+}
+
+body.dark-theme .membership-form-container {
+    background-color: #242424;
+}
+
+.form-description {
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-secondary);
+}
+
+.benefits-container {
+    padding: var(--spacing-md);
+}
+
+.benefit-list {
+    margin-top: var(--spacing-md);
+    list-style: none;
+    padding-left: 0;
+}
+
+.benefit-list li {
+    background-color: var(--color-surface); /* Changed from --color-background */
+    border-radius: 8px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    border-left: 4px solid var(--color-accent-blue);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+body.dark-theme .benefit-list li {
+    background-color: #1e1e1e;
+}
+
+.benefit-list li i {
+    color: var(--color-primary);
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    height: 18px;
+    width: 18px;
+    flex-shrink: 0;
+}
+
+.checkbox-group label {
+    font-weight: 400;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.checkbox-group label a {
+    font-weight: 600;
+}
+
+
+/* ==================================================
+RESPONSIVENESS (Mobile First)
+==================================================
+*/
+
+/* Tablet and Smaller Desktop (992px) */
+@media (max-width: 992px) {
+    .main-nav ul {
+        gap: var(--spacing-sm);
+    }
+    
+    .hero-section .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-content {
+        max-width: none;
+    }
+
+    .hero-image-placeholder {
+        order: -1; /* Move image above content on smaller screens */
+        height: 250px;
+    }
+
+    .cta-events-section .cta-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+    .cta-icon {
+        display: none; /* Hide icon on small screens to save space */
+    }
+    .cta-box h2 {
+        font-size: 1.8rem;
+    }
+    .cta-box p {
+        font-size: 1rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    /* New: About Page Tablet Adjustments */
+    .mission-grid {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .mission-text {
+        max-width: 100%;
+    }
+
+    /* New: Events Page Tablet Adjustments */
+    .events-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+
+    /* New: Team Page Tablet Adjustments */
+    .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    /* New: Gallery Page Tablet Adjustments */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+    
+    /* New: Contact Page Tablet Adjustments */
+    .contact-grid {
+        grid-template-columns: 1fr; /* Stack form and info vertically */
+        gap: 3rem;
+    }
+
+    /* New: Join Page Tablet Adjustments */
+    .join-grid {
+        grid-template-columns: 1fr; /* Stack form and info vertically */
+        gap: 3rem;
+    }
+    .benefits-container {
+        padding: 0;
+    }
+}
+
+
+/* Mobile (576px) */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .section-padded {
+        padding: 4rem 0;
+    }
+
+    .main-header .container {
+        flex-wrap: wrap;
+    }
+
+    /* Show hamburger, hide desktop menu */
+    .main-nav {
+        /* Start hidden, controlled by JS */
+        display: none; 
+        width: 100%;
+        order: 3;
+        border-top: 1px solid var(--color-border);
+        margin-top: var(--spacing-md);
+        padding-top: var(--spacing-md);
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .main-nav li {
+        width: 100%;
+    }
+
+    #menu-toggle {
+        display: block; /* Show hamburger menu */
+    }
+    
+    /* When menu is active, display the navigation */
+    .main-header.menu-open .main-nav {
+        display: block; 
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-md);
+    }
+    .social-icons a {
+        margin-right: 0;
+    }
+
+    /* New: Page Mobile Adjustments */
+    .page-title {
+        font-size: 2.5rem;
+    }
+    
+    .mission-image-placeholder {
+        height: 250px;
+    }
+
+    /* New: Events Page Mobile Adjustments */
+    .events-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+
+    /* New: Team Page Mobile Adjustments */
+    .team-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+    
+    /* New: Gallery Page Mobile Adjustments */
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+
+    /* New: Contact Page Mobile Adjustments */
+    .contact-form-container {
+        padding: var(--spacing-md);
+    }
+    .info-group {
+        text-align: left;
+        padding-left: 0;
+        margin-bottom: 2rem;
+    }
+    .info-group i {
+        position: static;
+        margin-bottom: var(--spacing-xs);
+    }
+}
